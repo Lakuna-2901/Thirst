@@ -37,3 +37,25 @@ The stub jars can be rebuilt from stub-src/ with javac against the
 Paper 1.21.1 API jar and jar --create. Yamler itself carries no
 license file in its repository; it is included with its behaviour
 unmodified, as the dependency it always was for this plugin.
+
+## Which Updater is which (rebuild/runtime notes)
+
+Two different classes are both named `Updater`; do not confuse them.
+
+- `me.gamerzking.core.updater.Updater` (used by Thirst.java and
+  UpdateListener.java for the per-tick UpdateEvent) is **not** part of
+  any stub jar. It is vendored source from the original Thirst
+  repository itself, living in `src/main/java/me/gamerzking/`, and is
+  compiled into the plugin jar like the rest of the plugin.
+- `com.gamerking195.dev.autoupdaterapi.Updater` / `UpdateLocale`
+  (used only by UtilUpdater) are the AutoUpdaterAPI stub above. The
+  stub jar contains exactly the two classes whose sources are in
+  stub-src/com/, nothing else. At runtime those classes are only
+  touched by the `/thirst update` flow, which first downloads and
+  loads the real PluginUpdater plugin (the AutoUpdaterAPI classes
+  ship inside it) before calling `Updater.update()`.
+
+Note that the stub jars themselves are not stored in the GitHub
+repository (they are binary build artifacts); rebuild them from
+stub-src/ as described above before running `mvn package` on a
+fresh clone.

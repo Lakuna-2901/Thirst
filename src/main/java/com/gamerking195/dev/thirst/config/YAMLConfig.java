@@ -82,11 +82,11 @@ public class YAMLConfig extends YamlConfig {
                      "Type: Formatted string array",
                      "Default:",
                      "- POTION=20",
-                     "- GOLDEN_APPLE:1=100",
+                     "- ENCHANTED_GOLDEN_APPLE=100",
                      "Requirements: Should be in format: ITEM:METADATA=PERCENT(metadata optional)"
             })
     @Path("Thirst-Quenching-Items")
-    public String[] thirstQuenchingItems = {"POTION=20", "GOLDEN_APPLE:1=100"};
+    public String[] thirstQuenchingItems = {"POTION=20", "ENCHANTED_GOLDEN_APPLE=100"};
 
     @Comments
             ({
