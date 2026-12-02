@@ -1,5 +1,6 @@
 name: Thirst
 version: ${project.version}
+api-version: '1.21'
 description: Adds a thirst mechanic into vanilla minecraft!
 main: com.gamerking195.dev.thirst.Thirst
 author: GamerKing195

@@ -69,7 +69,7 @@ public class PlayerMoveListener
 	{
 		Player player = event.getPlayer();
 
-		if (player.getEyeLocation().getBlock().getType() == Material.WATER || player.getEyeLocation().getBlock().getType() == Material.STATIONARY_WATER)
+		if (player.getEyeLocation().getBlock().getType() == Material.WATER || player.getEyeLocation().getBlock().getType() == Material.WATER)
 		{
 			if (Thirst.getInstance().getYAMLConfig().drinkBlockWater)
 			{

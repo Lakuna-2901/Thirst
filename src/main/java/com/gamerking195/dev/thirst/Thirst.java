@@ -9,7 +9,6 @@ import com.gamerking195.dev.thirst.util.UtilUpdater;
 import me.gamerzking.core.updater.Updater;
 import net.cubespace.Yamler.Config.InvalidConfigurationException;
 
-import org.bstats.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginDescriptionFile;
@@ -50,7 +49,6 @@ public class Thirst
 	private Logger log;
 	private YAMLConfig yamlConf;
 
-	private Metrics metrics;
 
 	private boolean worldGuardEnabled = false;
 
@@ -171,7 +169,7 @@ public class Thirst
 
 		if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI"))
 		{
-			if (new ClipPlaceholders(this).hook())
+			if (new ClipPlaceholders(this).register())
 			{
 				log.log(Level.INFO, "Found PlaceholderAPI, successfully hooked!");
 			}
@@ -232,22 +230,9 @@ public class Thirst
 			}
 		}
 
-		//SETUP METRICS
-		metrics = new Metrics(instance);
-
-		metrics.addCustomChart(new Metrics.SimplePie("popular_display_types") {
-			@Override
-			public String getValue() {
-				return yamlConf.displayType;
-			}
-		});
-
-		metrics.addCustomChart(new Metrics.SimplePie("sql_enabled") {
-			@Override
-			public String getValue() {
-				return yamlConf.enableSQL ? "ENABLED" : "DISABLED";
-			}
-		});
+		// Metrics (bStats) were dropped in the 1.21.1 port: bStats 1.1 has no
+		// living repository, and modern bStats requires the original author's
+		// plugin ID, which is not recoverable from the source. See pom.xml.
 	}
 
 	public YAMLConfig getYAMLConfig()

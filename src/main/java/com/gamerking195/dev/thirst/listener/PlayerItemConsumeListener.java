@@ -30,7 +30,12 @@ implements Listener
 
 			int quenchPercent = item.getQuenchPercent();
 			
-			if (is.getType() == event.getItem().getType() && event.getItem().getData().toString().equals(is.getData().toString())) {
+			// Lakuna 1.21.1 fix: the original compared MaterialData.toString() on
+			// both sides, but on modern servers the consumed item reports legacy
+			// material data (e.g. LEGACY_POTION(0)) while a freshly built stack
+			// reports POTION(0), so the strings never matched and drinking never
+			// restored thirst. Compare the data bytes instead.
+			if (is.getType() == event.getItem().getType() && event.getItem().getData().getData() == is.getData().getData()) {
                 if (Thirst.getInstance().getYAMLConfig().itemConsumption || ThirstManager.getThirst().getPlayerThirst(event.getPlayer()) != 100)
                     ThirstManager.getThirst().setThirst(event.getPlayer(), ThirstManager.getThirst().getPlayerThirst(event.getPlayer()) + quenchPercent);
                 else {

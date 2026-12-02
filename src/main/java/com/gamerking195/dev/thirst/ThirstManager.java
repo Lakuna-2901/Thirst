@@ -10,7 +10,7 @@ import java.util.logging.Level;
 
 import com.gamerking195.dev.thirst.util.UtilActionBar;
 import com.gamerking195.dev.thirst.util.UtilSQL;
-import org.apache.commons.lang.math.NumberUtils;
+import org.apache.commons.lang3.math.NumberUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
@@ -30,7 +30,10 @@ import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
 
 import com.gamerking195.dev.thirst.config.DataConfig;
-import com.sk89q.worldguard.bukkit.WGBukkit;
+import com.sk89q.worldedit.bukkit.BukkitAdapter;
+import com.sk89q.worldguard.WorldGuard;
+import com.sk89q.worldguard.protection.regions.RegionContainer;
+import com.sk89q.worldguard.protection.regions.RegionQuery;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 
 import net.cubespace.Yamler.Config.InvalidConfigurationException;
@@ -134,7 +137,7 @@ public class ThirstManager
                     }
                     else if (armorType.equalsIgnoreCase("GOLD"))
                     {
-                        if (player.getInventory().getHelmet().getType() == Material.GOLD_HELMET && player.getInventory().getChestplate().getType() == Material.GOLD_CHESTPLATE && player.getInventory().getLeggings().getType() == Material.GOLD_LEGGINGS && player.getInventory().getBoots().getType() == Material.GOLD_BOOTS)
+                        if (player.getInventory().getHelmet().getType() == Material.GOLDEN_HELMET && player.getInventory().getChestplate().getType() == Material.GOLDEN_CHESTPLATE && player.getInventory().getLeggings().getType() == Material.GOLDEN_LEGGINGS && player.getInventory().getBoots().getType() == Material.GOLDEN_BOOTS)
                         {
                             speed -= timeRemoved;
                         }
@@ -547,7 +550,9 @@ public class ThirstManager
 
         if (Thirst.getInstance().isWorldGuardEnabled())
         {
-            for(ProtectedRegion region : WGBukkit.getRegionManager(player.getWorld()).getApplicableRegions(player.getLocation()))
+            RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
+            RegionQuery query = container.createQuery();
+            for(ProtectedRegion region : query.getApplicableRegions(BukkitAdapter.adapt(player.getLocation())))
             {
                 if (region == null) continue;
                 ArrayList<String> regions = new ArrayList<>(Arrays.asList(Thirst.getInstance().getYAMLConfig().disabledRegions));

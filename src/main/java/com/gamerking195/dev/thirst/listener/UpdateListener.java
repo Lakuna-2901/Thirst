@@ -45,7 +45,7 @@ public class UpdateListener
                 if (!ThirstManager.getThirst().validatePlayer(player)) continue;
 
                 //Don't put in validatePlayer because then thirst doesn't display properly.
-                if ((player.getEyeLocation().getBlock().getType() == Material.WATER || player.getEyeLocation().getBlock().getType() == Material.STATIONARY_WATER) && !Thirst.getInstance().getYAMLConfig().removeThirstSubmerged) continue;
+                if ((player.getEyeLocation().getBlock().getType() == Material.WATER || player.getEyeLocation().getBlock().getType() == Material.WATER) && !Thirst.getInstance().getYAMLConfig().removeThirstSubmerged) continue;
 
 
                 if (System.currentTimeMillis() >= ThirstManager.getThirst().getThirstData(player).getTime())

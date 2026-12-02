@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 import com.gamerking195.dev.thirst.Thirst;
 import net.cubespace.Yamler.Config.Path;
-import org.apache.commons.lang.math.NumberUtils;
+import org.apache.commons.lang3.math.NumberUtils;
 
 import net.cubespace.Yamler.Config.Comment;
 import net.cubespace.Yamler.Config.Comments;
@@ -251,10 +251,10 @@ public class YAMLConfig extends YamlConfig {
                      "Type: Formatted string array",
                      "Default:",
                      "DESERT.5",
-                     "HELL.10"
+                     "NETHER_WASTES.10"
             })
     @Path("Multipliers.Biomes")
-    public String[] biomes = new String[]{"DESERT.5", "HELL.10"};
+    public String[] biomes = new String[]{"DESERT.5", "NETHER_WASTES.10"};
 
     @Comments
             ({
